@@ -161,7 +161,7 @@ Further experiments could investigate other gameplay mechanics, difficulty balan
 mobile-game-analytics-ab-test/
 │
 ├── README.md
-├── data/
+├── data (generated locally via Python scripts)/
 │   ├── users.csv
 │   ├── events.csv
 │   └── user_experiments.csv
@@ -182,9 +182,9 @@ mobile-game-analytics-ab-test/
 └── screenshots/
     ├── overview.png
     ├── activity.png
-    ├── ab\_test.png
-    ├── monetization\_funnel.png
-    └── ab\_test\_results.png
+    ├── ab_test.png
+    ├── monetization_funnel.png
+    └── ab_test_results.png
 ```
 
 ## How to Reproduce the Analysis
