@@ -40,7 +40,7 @@ The experiment evaluates the impact of the difficulty change on:
 
 ## Tools \& Technologies
 
-* **Python** — synthetic data generation and preprocessing
+* **Python 3.10+** — synthetic data generation and preprocessing
 * **PostgreSQL** — data storage, SQL transformations, and analytical views
 * **Power BI** — interactive dashboards and data visualization
 * **SQL** — funnel, retention, monetization, LTV, and statistical analysis
@@ -189,14 +189,15 @@ mobile-game-analytics-ab-test/
 
 ## How to Reproduce the Analysis
 
-1. Generate the synthetic dataset using the Python scripts in the `python/` directory.
-2. Create a PostgreSQL database and execute the table creation script.
-3. Import the generated CSV files into PostgreSQL.
-4. Execute the analytical SQL scripts to create the required views.
-5. Open the Power BI report and connect it to the PostgreSQL database.
+1. Generate the synthetic dataset using the Python scripts in the `python/` directory:
+   first `generate_users.py`, then `generate_events.py`.
+2. Create a PostgreSQL database and execute `01_create_tables.sql`.
+3. Import the generated CSV files into PostgreSQL using `02_import_data.sql`.
+4. Execute the analytical SQL scripts (`03`–`07`) in numerical order to create the required views.
+5. Open `mobile_game_analytics.pbix` in Power BI Desktop and connect it to the PostgreSQL database.
 6. Refresh the data to explore the dashboards.
 
 ## Author
 
-Created as a portfolio project demonstrating practical skills in data analytics, SQL, Python, A/B testing, and Power BI.
+Created as a portfolio project demonstrating practical skills in data analytics, SQL, Python, A/B testing, and Power BI. By Dudich Mikhail.
 
