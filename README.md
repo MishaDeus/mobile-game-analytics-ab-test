@@ -60,7 +60,7 @@ The project uses synthetic data generated with Python.
 |-|-|
 |`users.csv`|User profiles, registration timestamps, countries, acquisition channels, and payer types|
 |`events.csv`|Gameplay events, sessions, level attempts, and purchases|
-|`user\_experiments.csv`|A/B test group assignments|
+|`user_experiments.csv`|A/B test group assignments|
 
 The dataset contains approximately 10,000 users registered between January and December 2025.
 
@@ -164,21 +164,21 @@ mobile-game-analytics-ab-test/
 ├── data/
 │   ├── users.csv
 │   ├── events.csv
-│   └── user\_experiments.csv
+│   └── user_experiments.csv
 ├── python/
-│   ├── generate\_users.py
-│   ├── generate\_events.py
-│   └── generate\_experiments.py
+│   ├── generate_users.py
+│   ├── generate_events.py
+│   └── generate_experiments.py
 ├── sql/
-│   ├── 01\_create\_tables.sql
-│   ├── 02\_import\_data.sql
-│   ├── 03\_create\_user\_metrics.sql
-│   ├── 04\_create\_daily\_metrics.sql
-│   ├── 05\_create\_funnel.sql
-│   ├── 06\_create\_ltv.sql
-│   └── 07\_ab\_test\_analysis.sql
+│   ├── 01_create_tables.sql
+│   ├── 02_import_data.sql
+│   ├── 03_create_user_metrics.sql
+│   ├── 04_create_daily_metrics.sql
+│   ├── 05_create_funnel.sql
+│   ├── 06_create_ltv.sql
+│   └── 07_ab_test_analysis.sql
 ├── powerbi/
-│   └── mobile\_game\_analytics.pbix
+│   └── mobile_game_analytics.pbix
 └── screenshots/
     ├── overview.png
     ├── activity.png
