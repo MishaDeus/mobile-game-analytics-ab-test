@@ -74,31 +74,31 @@ The Power BI report consists of five pages.
 
 Provides a high-level summary of the game's key performance indicators.
 
-!\[Overview Dashboard](screenshots/overview.png)
+![Overview Dashboard](screenshots/overview.png)
 
 ### 2\. Activity Analysis
 
 Explores player activity and engagement over time, including daily active users and session metrics.
 
-!\[Activity Dashboard](screenshots/activity.png)
+![Activity Dashboard](screenshots/activity.png)
 
 ### 3\. A/B Test Analysis
 
 Compares the control and treatment groups in terms of gameplay performance and retention.
 
-!\[A/B Test Dashboard](screenshots/ab\_test.png)
+![A/B Test Dashboard](screenshots/ab\_test.png)
 
 ### 4\. Monetization \& Funnel
 
 Examines the player conversion funnel, purchases, revenue, and cohort-based lifetime value (LTV).
 
-!\[Monetization and Funnel Dashboard](screenshots/monetization\_funnel.png)
+![Monetization and Funnel Dashboard](screenshots/monetization\_funnel.png)
 
 ### 5\. A/B Test Results
 
 Summarizes the experiment outcomes, statistical significance, and confidence intervals.
 
-!\[A/B Test Results Dashboard](screenshots/ab\_test\_results.png)
+![A/B Test Results Dashboard](screenshots/ab\_test\_results.png)
 
 ## Key Findings
 
