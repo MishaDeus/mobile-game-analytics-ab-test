@@ -167,8 +167,7 @@ mobile-game-analytics-ab-test/
 │   └── user_experiments.csv
 ├── python/
 │   ├── generate_users.py
-│   ├── generate_events.py
-│   └── generate_experiments.py
+│   └── generate_events.py
 ├── sql/
 │   ├── 01_create_tables.sql
 │   ├── 02_import_data.sql
@@ -199,5 +198,5 @@ mobile-game-analytics-ab-test/
 
 ## Author
 
-Created as a portfolio project demonstrating practical skills in data analytics, SQL, Python, A/B testing, and Power BI. By Dudich Mikhail.
+Created as a portfolio project demonstrating practical skills in data analytics, SQL, Python, A/B testing, and Power BI. Created by Mikhail Dudich.
 
