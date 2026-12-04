@@ -1,91 +1,80 @@
-CREATE OR REPLACE VIEW vw_experiment_retention AS
+CREATE OR REPLACE VIEW vw_ltv AS
 
 WITH observation AS (
-    SELECT MAX(DATE(event_time)) AS last_date
+    SELECT MAX(event_time) AS data_end
     FROM events
-    WHERE event_name = 'session_start'
 ),
 
-activity AS (
-    SELECT DISTINCT
-        user_id,
-        DATE(event_time) AS activity_date
-    FROM events
-    WHERE event_name = 'session_start'
+horizons AS (
+    SELECT 1 AS horizon_days
+    UNION ALL
+    SELECT 7
+    UNION ALL
+    SELECT 30
 ),
 
-cohort AS (
+user_ltv AS (
     SELECT
         u.user_id,
-        x.experiment_group,
-        DATE(u.registration_time) AS registration_date,
-
-        o.last_date,
-
-        EXISTS (
-            SELECT 1
-            FROM activity a
-            WHERE a.user_id = u.user_id
-              AND a.activity_date =
-                  DATE(u.registration_time) + 1
-        ) AS returned_d1,
-
-        EXISTS (
-            SELECT 1
-            FROM activity a
-            WHERE a.user_id = u.user_id
-              AND a.activity_date =
-                  DATE(u.registration_time) + 7
-        ) AS returned_d7
+        DATE_TRUNC('month', u.registration_time)::date AS cohort_month,
+        h.horizon_days,
+        COALESCE(SUM(e.purchase_amount), 0) AS user_revenue
 
     FROM users u
-    JOIN user_experiments x
-        ON u.user_id = x.user_id
+    CROSS JOIN horizons h
     CROSS JOIN observation o
-),
 
-retention AS (
-    SELECT
-        experiment_group,
+    LEFT JOIN events e
+        ON e.user_id = u.user_id
+       AND e.event_name = 'purchase'
+       AND e.event_time >= u.registration_time
+       AND e.event_time < (
+           u.registration_time
+           + h.horizon_days * INTERVAL '1 day'
+       )
 
-        COUNT(*) FILTER (
-            WHERE registration_date + 1 <= last_date
-        ) AS d1_eligible_users,
+    WHERE u.registration_time
+          + h.horizon_days * INTERVAL '1 day'
+          <= o.data_end
 
-        COUNT(*) FILTER (
-            WHERE registration_date + 1 <= last_date
-              AND returned_d1
-        ) AS d1_returned_users,
-
-        COUNT(*) FILTER (
-            WHERE registration_date + 7 <= last_date
-        ) AS d7_eligible_users,
-
-        COUNT(*) FILTER (
-            WHERE registration_date + 7 <= last_date
-              AND returned_d7
-        ) AS d7_returned_users
-
-    FROM cohort
-    GROUP BY experiment_group
+    GROUP BY
+        u.user_id,
+        DATE_TRUNC('month', u.registration_time)::date,
+        h.horizon_days
 )
 
 SELECT
-    experiment_group,
-    'D1' AS retention_day,
-    d1_eligible_users AS eligible_users,
-    d1_returned_users AS returned_users,
-    d1_returned_users::numeric /
-        NULLIF(d1_eligible_users, 0) AS retention_rate
-FROM retention
+    cohort_month,
+    horizon_days,
 
-UNION ALL
+    COUNT(*) AS eligible_users,
 
-SELECT
-    experiment_group,
-    'D7' AS retention_day,
-    d7_eligible_users AS eligible_users,
-    d7_returned_users AS returned_users,
-    d7_returned_users::numeric /
-        NULLIF(d7_eligible_users, 0) AS retention_rate
-FROM retention;
+    COUNT(*) FILTER (
+        WHERE user_revenue > 0
+    ) AS paying_users,
+
+    ROUND(SUM(user_revenue), 2) AS revenue,
+
+    ROUND(
+        SUM(user_revenue) / NULLIF(COUNT(*), 0),
+        2
+    ) AS ltv,
+
+    ROUND(
+        SUM(user_revenue) /
+        NULLIF(
+            COUNT(*) FILTER (WHERE user_revenue > 0),
+            0
+        ),
+        2
+    ) AS arppu
+
+FROM user_ltv
+
+GROUP BY
+    cohort_month,
+    horizon_days
+
+ORDER BY
+    cohort_month,
+    horizon_days;
