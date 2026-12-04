@@ -1,0 +1,3 @@
+\copy users(user_id, registration_time, country, acquisition_channel, payer_type) FROM 'data/users.csv' WITH (FORMAT csv, HEADER true);
+\copy events(event_id, user_id, event_time, event_name, session_id, level_number, experiment_group, purchase_amount) FROM 'data/events.csv' WITH (FORMAT csv, HEADER true, NULL '');
+\copy user_experiments(user_id, experiment_group) FROM 'data/user_experiments.csv' WITH (FORMAT csv, HEADER true);
